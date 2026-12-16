@@ -1,17 +1,7 @@
 import { useEffect, useState } from "react";
-import {
-  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, LabelList, Cell, ErrorBar, ReferenceLine,
-} from "recharts";
-import { content, chartData, REPO_URL } from "./content.js";
+import { content, REPO_URL } from "./content.js";
 import myriskexpLogo from "./assets/myriskexp-logo.png";
 
-const BLUE = "#2563eb";
-const NAVY = "#1e3a5f";
-const TEAL = "#0891b2";
-const AMBER = "#d97706";
-const GRAY = "#94a3b8";
-const GREEN = "#059669";
-const OUTCOME_COLORS = [GREEN, AMBER, GRAY];
 
 const Section = ({ id, title, children }) => (
   <section id={id} className="mb-14 scroll-mt-20">
@@ -80,26 +70,62 @@ const Callout = ({ type = "info", title, children }) => {
 
 const Note = ({ children }) => <p className="text-xs text-slate-500 leading-relaxed mb-4">{children}</p>;
 
-const ChartBox = ({ title, note, height = 260, children }) => (
-  <figure className="border border-slate-200 rounded-lg p-3 mb-4 bg-white" role="img" aria-label={title}>
-    <figcaption className="text-sm font-medium text-slate-700 mb-2">{title}</figcaption>
-    <div style={{ width: "100%", height }}>
-      <ResponsiveContainer>{children}</ResponsiveContainer>
-    </div>
-    {note && <div className="text-xs text-slate-500 mt-2 leading-snug">{note}</div>}
-  </figure>
-);
+const useIsNarrow = () => {
+  const [narrow, setNarrow] = useState(() => typeof window !== "undefined" && window.innerWidth < 640);
+  useEffect(() => {
+    const on = () => setNarrow(window.innerWidth < 640);
+    window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
+  }, []);
+  return narrow;
+};
 
-const Figure = ({ img, title, alt, finding }) => (
-  <figure className="border border-slate-200 rounded-lg p-3 mb-5 bg-white">
+// Alto del iframe en escritorio y en móvil (px). Los HTML se generan con analysis/build_charts.py.
+const CHART_HEIGHTS = {
+  "datos-sitios": [230, 230],
+  "datos-orbitas": [380, 380],
+  "limpieza-resultados": [380, 400],
+  "eda-vuelo-sitio": [380, 400],
+  "eda-carga-sitio": [380, 400],
+  "eda-tasa-orbita": [400, 400],
+  "eda-vuelo-orbita": [520, 520],
+  "eda-carga-orbita": [520, 520],
+  "mapas-sitios": [380, 340],
+  "mapas-ksc": [440, 400],
+  "mapas-proximidad": [460, 400],
+  "mapas-tasa-sitio": [300, 300],
+  "tablero-pastel": [440, 420],
+  "tablero-dispersion": [580, 600],
+  "tablero-booster": [320, 320],
+  "modelos-exactitud": [340, 340],
+  "modelos-confusion": [360, 340],
+};
+
+const ChartFrame = ({ name, lang, title, alt }) => {
+  const narrow = useIsNarrow();
+  const [h, hm] = CHART_HEIGHTS[name];
+  const descId = `desc-${name}`;
+  return (
+    <div className="border border-slate-200 rounded-lg bg-white overflow-hidden mb-2">
+      <iframe
+        key={`${lang}-${name}`}
+        title={title}
+        aria-describedby={descId}
+        src={`${import.meta.env.BASE_URL}charts/${lang}/${name}.html`}
+        loading="lazy"
+        className="block w-full border-0"
+        style={{ height: narrow ? hm : h }}
+      />
+      <p id={descId} className="sr-only">{alt || title}</p>
+    </div>
+  );
+};
+
+const Figure = ({ chart, lang, title, alt, finding }) => (
+  <figure className="mb-6">
     <figcaption className="text-sm font-semibold text-slate-700 mb-2">{title}</figcaption>
-    <img
-      src={`${import.meta.env.BASE_URL}img/${img}`}
-      alt={alt}
-      loading="lazy"
-      className="w-full h-auto rounded border border-slate-100"
-    />
-    <p className="text-sm text-slate-700 mt-3 leading-relaxed"><strong>→</strong> {finding}</p>
+    <ChartFrame name={chart} lang={lang} title={title} alt={alt} />
+    <p className="text-sm text-slate-700 mt-2 leading-relaxed"><strong>→</strong> {finding}</p>
   </figure>
 );
 
@@ -117,9 +143,6 @@ const Pairs = ({ items }) => (
   </ul>
 );
 
-const fmt = (lang) => (n, d = 1) =>
-  n.toLocaleString(lang === "es" ? "es-CO" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
-
 export default function App() {
   const [lang, setLang] = useState(() => {
     try {
@@ -130,7 +153,6 @@ export default function App() {
   });
   const [active, setActive] = useState("resumen");
   const t = content[lang];
-  const f = fmt(lang);
 
   useEffect(() => {
     document.documentElement.lang = t.htmlLang;
@@ -155,17 +177,6 @@ export default function App() {
 
   const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
-  const axisTick = { fontSize: 12, fill: "#475569" };
-  const labelStyle = { fontSize: 12, fill: "#334155" };
-  const pct = (k, n) => (100 * k) / n;
-
-  const siteRateData = chartData.siteRates.map((s) => ({ name: s.key, v: pct(s.k, s.n), k: s.k, n: s.n }));
-  const boosterData = chartData.boosterRates.map((s) => ({ name: s.key, v: pct(s.k, s.n), k: s.k, n: s.n }));
-  const modelData = chartData.models.map((m) => {
-    const v = pct(m.k, chartData.testN);
-    return { name: m.key[lang], v, k: m.k, err: [v - m.lo, m.hi - v] };
-  });
-  const rateTip = (_v, _n, p) => [`${f(p.payload.v, 1)}% (${p.payload.k}/${p.payload.n})`, ""];
 
   return (
     <div className="min-h-screen flex flex-col bg-white font-sans text-slate-800">
@@ -241,28 +252,8 @@ export default function App() {
           <Note>{t.data.tablesNote}</Note>
           <Callout type="warning" title={t.data.cutoffTitle}>{t.data.cutoff}</Callout>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <ChartBox title={t.data.sitesChartTitle} height={190}>
-              <BarChart data={chartData.sites90.map((s) => ({ name: s.key, v: s.v }))} layout="vertical" margin={{ top: 4, right: 32, left: 8, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                <XAxis type="number" tick={axisTick} domain={[0, 60]} />
-                <YAxis type="category" dataKey="name" width={96} tick={axisTick} />
-                <Tooltip />
-                <Bar dataKey="v" fill={NAVY} isAnimationActive={false}>
-                  <LabelList dataKey="v" position="right" style={labelStyle} />
-                </Bar>
-              </BarChart>
-            </ChartBox>
-            <ChartBox title={t.data.orbitsChartTitle} height={330}>
-              <BarChart data={chartData.orbits90.map((s) => ({ name: s.key, v: s.v }))} layout="vertical" margin={{ top: 4, right: 32, left: 8, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                <XAxis type="number" tick={axisTick} domain={[0, 30]} />
-                <YAxis type="category" dataKey="name" width={56} tick={axisTick} interval={0} />
-                <Tooltip />
-                <Bar dataKey="v" fill={BLUE} isAnimationActive={false}>
-                  <LabelList dataKey="v" position="right" style={labelStyle} />
-                </Bar>
-              </BarChart>
-            </ChartBox>
+            <ChartFrame name="datos-sitios" lang={lang} title={t.data.sitesChartTitle} />
+            <ChartFrame name="datos-orbitas" lang={lang} title={t.data.orbitsChartTitle} />
           </div>
           <Note>{t.data.chartNote}</Note>
         </Section>
@@ -272,25 +263,7 @@ export default function App() {
           <Pairs items={t.clean.items} />
           <SubSection title={t.clean.outcomeTitle}>
             <Table headers={t.clean.outcomeHeaders} rows={t.clean.outcomeRows} />
-            <ChartBox title={t.clean.outcomeChartTitle} height={290}>
-              <BarChart data={chartData.outcomes.map((o) => ({ name: o.key, v: o.v, g: o.g }))} layout="vertical" margin={{ top: 4, right: 32, left: 8, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                <XAxis type="number" tick={axisTick} domain={[0, 45]} />
-                <YAxis type="category" dataKey="name" width={84} tick={axisTick} interval={0} />
-                <Tooltip />
-                <Bar dataKey="v" isAnimationActive={false}>
-                  {chartData.outcomes.map((o, i) => <Cell key={i} fill={OUTCOME_COLORS[o.g]} />)}
-                  <LabelList dataKey="v" position="right" style={labelStyle} />
-                </Bar>
-              </BarChart>
-            </ChartBox>
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600 mb-2">
-              {t.clean.legend.map((l, i) => (
-                <span key={i} className="inline-flex items-center gap-1.5">
-                  <span className="inline-block w-3 h-3 rounded-sm" style={{ background: OUTCOME_COLORS[i] }} />{l}
-                </span>
-              ))}
-            </div>
+            <ChartFrame name="limpieza-resultados" lang={lang} title={t.clean.outcomeChartTitle} />
             <Note>{t.clean.outcomeNote}</Note>
             <Callout type="warning" title={t.clean.warnTitle}>{t.clean.warn}</Callout>
           </SubSection>
@@ -299,7 +272,7 @@ export default function App() {
         {/* Exploración */}
         <Section id="eda" title={t.eda.title}>
           <p className="text-sm leading-relaxed mb-4">{t.eda.intro}</p>
-          {t.eda.figs.map((fg) => <Figure key={fg.img} {...fg} />)}
+          {t.eda.figs.map((fg) => <Figure key={fg.chart} lang={lang} {...fg} />)}
           <Callout type="info">{t.eda.caution}</Callout>
           <Callout type="warning" title={t.eda.noYearTitle}>{t.eda.noYear}</Callout>
           <SubSection title={t.eda.sqlTitle}>
@@ -311,25 +284,14 @@ export default function App() {
         {/* Mapas */}
         <Section id="mapas" title={t.maps.title}>
           <p className="text-sm leading-relaxed mb-4">{t.maps.intro}</p>
-          {t.maps.figs.map((fg) => <Figure key={fg.img} {...fg} />)}
+          {t.maps.figs.map((fg) => <Figure key={fg.chart} lang={lang} {...fg} />)}
           <SubSection title={t.maps.distTitle}>
             <Table headers={t.maps.distHeaders} rows={t.maps.distRows} />
             <Note>{t.maps.distNote}</Note>
           </SubSection>
           <SubSection title={t.maps.siteTitle}>
             <Table headers={t.maps.siteHeaders} rows={t.maps.siteRows} total={t.maps.siteTotal} />
-            <ChartBox title={t.maps.siteChartTitle} height={210}>
-              <BarChart data={siteRateData} layout="vertical" margin={{ top: 4, right: 40, left: 8, bottom: 4 }}>
-                <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                <XAxis type="number" domain={[0, 100]} tick={axisTick} unit="%" />
-                <YAxis type="category" dataKey="name" width={96} tick={axisTick} interval={0} />
-                <Tooltip formatter={rateTip} />
-                <ReferenceLine x={chartData.baseline56} stroke="#64748b" strokeDasharray="4 3" />
-                <Bar dataKey="v" fill={NAVY} isAnimationActive={false}>
-                  <LabelList dataKey="v" position="right" formatter={(v) => `${f(v, 1)}%`} style={labelStyle} />
-                </Bar>
-              </BarChart>
-            </ChartBox>
+            <ChartFrame name="mapas-tasa-sitio" lang={lang} title={t.maps.siteChartTitle} />
             <Note>{t.maps.siteNote}</Note>
           </SubSection>
         </Section>
@@ -338,21 +300,10 @@ export default function App() {
         <Section id="tablero" title={t.dash.title}>
           <p className="text-sm leading-relaxed mb-3">{t.dash.intro}</p>
           <Bullets items={t.dash.controls} />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4">
-            {t.dash.figs.map((fg) => <Figure key={fg.img} {...fg} />)}
+          <div>
+            {t.dash.figs.map((fg) => <Figure key={fg.chart} lang={lang} {...fg} />)}
           </div>
-          <ChartBox title={t.dash.boosterChartTitle} height={230}>
-            <BarChart data={boosterData} layout="vertical" margin={{ top: 4, right: 40, left: 8, bottom: 4 }}>
-              <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-              <XAxis type="number" domain={[0, 100]} tick={axisTick} unit="%" />
-              <YAxis type="category" dataKey="name" width={48} tick={axisTick} interval={0} />
-              <Tooltip formatter={rateTip} />
-              <ReferenceLine x={chartData.baseline56} stroke="#64748b" strokeDasharray="4 3" />
-              <Bar dataKey="v" fill={TEAL} isAnimationActive={false}>
-                <LabelList dataKey="v" position="right" formatter={(v) => `${f(v, 1)}%`} style={labelStyle} />
-              </Bar>
-            </BarChart>
-          </ChartBox>
+          <ChartFrame name="tablero-booster" lang={lang} title={t.dash.boosterChartTitle} />
           <Note>{t.dash.boosterNote}</Note>
         </Section>
 
@@ -369,21 +320,10 @@ export default function App() {
           </ol>
           <Table headers={t.models.tableHeaders} rows={t.models.tableRows} />
           <Note>{t.models.overlap}</Note>
-          <ChartBox title={t.models.chartTitle} height={270}>
-            <BarChart data={modelData} layout="vertical" margin={{ top: 24, right: 24, left: 8, bottom: 8 }}>
-              <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-              <XAxis type="number" domain={[0, 100]} tick={axisTick} unit="%" />
-              <YAxis type="category" dataKey="name" width={118} tick={axisTick} interval={0} />
-              <Tooltip formatter={(v, _n, p) => [`${f(v, 1)}% (${p.payload.k}/${chartData.testN})`, ""]} />
-              <ReferenceLine x={pct(12, 18)} stroke="#64748b" strokeDasharray="4 3" label={{ value: t.models.chartBaseline, position: "top", fontSize: 11, fill: "#475569" }} />
-              <Bar dataKey="v" isAnimationActive={false}>
-                {modelData.map((_, i) => <Cell key={i} fill={i === 3 ? TEAL : i === 4 ? GRAY : BLUE} />)}
-                <ErrorBar dataKey="err" width={5} direction="x" stroke="#1e293b" strokeWidth={1.5} />
-              </Bar>
-            </BarChart>
-          </ChartBox>
+          <ChartFrame name="modelos-exactitud" lang={lang} title={t.models.chartTitle} />
           <Note>{t.models.chartNote}</Note>
           <SubSection title={t.models.confTitle}>
+            <ChartFrame name="modelos-confusion" lang={lang} title={t.models.confTitle} />
             <Table headers={t.models.confHeaders} rows={t.models.confRows} />
             <Note>{t.models.confNote}</Note>
           </SubSection>
