@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="../../vendor/leaflet.js"></script>
+    <link rel="stylesheet" href="../../vendor/leaflet.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_3c3382a692f9ebd773fcee2e7080f5b6 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_3c3382a692f9ebd773fcee2e7080f5b6" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_3c3382a692f9ebd773fcee2e7080f5b6 = L.map(
+                "map_3c3382a692f9ebd773fcee2e7080f5b6",
+                {
+                    center: [34.0, -100.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 4,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_3c3382a692f9ebd773fcee2e7080f5b6);
+
+            
+
+        
+    
+            var tile_layer_5399a38bd4c902543074bcba269da619 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_5399a38bd4c902543074bcba269da619.addTo(map_3c3382a692f9ebd773fcee2e7080f5b6);
+        
+    
+            var circle_637e8b05e2a72861daa80ada37af2fb8 = L.circle(
+                [28.56230197, -80.57735648],
+                {"bubblingMouseEvents": true, "color": "#d35400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d35400", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 3}
+            ).addTo(map_3c3382a692f9ebd773fcee2e7080f5b6);
+        
+    
+            circle_637e8b05e2a72861daa80ada37af2fb8.bindTooltip(
+                `<div>
+                     Sitio: CCAFS LC-40
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_02f7893c89337a9c81096a40a43042d4 = L.marker(
+                [28.56230197, -80.57735648],
+                {
+}
+            ).addTo(map_3c3382a692f9ebd773fcee2e7080f5b6);
+        
+    
+            var div_icon_6417ae66208d71d7feeb856c60449cd6 = L.divIcon({
+  "html": "\u003cdiv style=\"font:bold 12px system-ui,sans-serif;color:#d35400;white-space:nowrap;text-shadow:0 0 3px white,0 0 3px white\"\u003eCCAFS LC-40\u003c/div\u003e",
+  "iconSize": [160, 20],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                marker_02f7893c89337a9c81096a40a43042d4.setIcon(div_icon_6417ae66208d71d7feeb856c60449cd6);
+            
+    
+            var circle_e6520153acffd1ed94c4c878626fdea0 = L.circle(
+                [28.56319718, -80.57682003],
+                {"bubblingMouseEvents": true, "color": "#d35400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d35400", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 3}
+            ).addTo(map_3c3382a692f9ebd773fcee2e7080f5b6);
+        
+    
+            circle_e6520153acffd1ed94c4c878626fdea0.bindTooltip(
+                `<div>
+                     Sitio: CCAFS SLC-40
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f49e0a9eb63ab0d27b21cb9a2f2918c3 = L.marker(
+                [28.56319718, -80.57682003],
+                {
+}
+            ).addTo(map_3c3382a692f9ebd773fcee2e7080f5b6);
+        
+    
+            var div_icon_daf92fbf7f729d3b406a0b889c162b1c = L.divIcon({
+  "html": "\u003cdiv style=\"font:bold 12px system-ui,sans-serif;color:#d35400;white-space:nowrap;text-shadow:0 0 3px white,0 0 3px white\"\u003eCCAFS SLC-40\u003c/div\u003e",
+  "iconSize": [160, 20],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                marker_f49e0a9eb63ab0d27b21cb9a2f2918c3.setIcon(div_icon_daf92fbf7f729d3b406a0b889c162b1c);
+            
+    
+            var circle_0893168a7cac4380768d0c0120efd44e = L.circle(
+                [28.57325457, -80.64689529],
+                {"bubblingMouseEvents": true, "color": "#d35400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d35400", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 3}
+            ).addTo(map_3c3382a692f9ebd773fcee2e7080f5b6);
+        
+    
+            circle_0893168a7cac4380768d0c0120efd44e.bindTooltip(
+                `<div>
+                     Sitio: KSC LC-39A
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_47f61aed76ad2447c45db1a17850c1aa = L.marker(
+                [28.57325457, -80.64689529],
+                {
+}
+            ).addTo(map_3c3382a692f9ebd773fcee2e7080f5b6);
+        
+    
+            var div_icon_209a66efbb927734541b4e5d5db6bacf = L.divIcon({
+  "html": "\u003cdiv style=\"font:bold 12px system-ui,sans-serif;color:#d35400;white-space:nowrap;text-shadow:0 0 3px white,0 0 3px white\"\u003eKSC LC-39A\u003c/div\u003e",
+  "iconSize": [160, 20],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                marker_47f61aed76ad2447c45db1a17850c1aa.setIcon(div_icon_209a66efbb927734541b4e5d5db6bacf);
+            
+    
+            var circle_6ca29055e00f9508b523f895894e04cf = L.circle(
+                [34.63283416, -120.6107455],
+                {"bubblingMouseEvents": true, "color": "#d35400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d35400", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 3}
+            ).addTo(map_3c3382a692f9ebd773fcee2e7080f5b6);
+        
+    
+            circle_6ca29055e00f9508b523f895894e04cf.bindTooltip(
+                `<div>
+                     Sitio: VAFB SLC-4E
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_5577412644bda4a607c04a1704103cff = L.marker(
+                [34.63283416, -120.6107455],
+                {
+}
+            ).addTo(map_3c3382a692f9ebd773fcee2e7080f5b6);
+        
+    
+            var div_icon_9489eb4f6e84d51ef418b178e4254b73 = L.divIcon({
+  "html": "\u003cdiv style=\"font:bold 12px system-ui,sans-serif;color:#d35400;white-space:nowrap;text-shadow:0 0 3px white,0 0 3px white\"\u003eVAFB SLC-4E\u003c/div\u003e",
+  "iconSize": [160, 20],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                marker_5577412644bda4a607c04a1704103cff.setIcon(div_icon_9489eb4f6e84d51ef418b178e4254b73);
+            
+</script>
+</html>

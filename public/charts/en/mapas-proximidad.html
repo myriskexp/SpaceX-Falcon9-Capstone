@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="../../vendor/leaflet.js"></script>
+    <link rel="stylesheet" href="../../vendor/leaflet.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_0fd1d3430fb1a2e2706286eae75a348d {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_0fd1d3430fb1a2e2706286eae75a348d" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_0fd1d3430fb1a2e2706286eae75a348d = L.map(
+                "map_0fd1d3430fb1a2e2706286eae75a348d",
+                {
+                    center: [28.563197, -80.57682],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_0fd1d3430fb1a2e2706286eae75a348d);
+
+            
+
+        
+    
+            var tile_layer_c1f9bdd934d4b88131019070351e9050 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c1f9bdd934d4b88131019070351e9050.addTo(map_0fd1d3430fb1a2e2706286eae75a348d);
+        
+    
+            var circle_marker_bd552f72757f93137fe67df84a1f7e56 = L.circleMarker(
+                [28.563197, -80.57682],
+                {"bubblingMouseEvents": true, "color": "#d35400", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d35400", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_0fd1d3430fb1a2e2706286eae75a348d);
+        
+    
+            circle_marker_bd552f72757f93137fe67df84a1f7e56.bindTooltip(
+                `<div>
+                     CCAFS SLC-40
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_ea2e349eb638cdd9d517c9b11a36750b = L.polyline(
+                [[28.563197, -80.57682], [28.5638, -80.56818]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_0fd1d3430fb1a2e2706286eae75a348d);
+        
+    
+            poly_line_ea2e349eb638cdd9d517c9b11a36750b.bindTooltip(
+                `<div>
+                     Coastline: 0.85 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_cd61ba081aa6757a80911f6840f7ba4f = L.marker(
+                [28.5638, -80.56818],
+                {
+}
+            ).addTo(map_0fd1d3430fb1a2e2706286eae75a348d);
+        
+    
+            var div_icon_82495fc65f610fb0b712bcdd8fc8771d = L.divIcon({
+  "html": "\u003cdiv style=\"font:bold 12px system-ui,sans-serif;color:blue;white-space:nowrap;text-shadow:0 0 3px white,0 0 3px white\"\u003eCoastline: 0.85 km\u003c/div\u003e",
+  "iconSize": [160, 20],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                marker_cd61ba081aa6757a80911f6840f7ba4f.setIcon(div_icon_82495fc65f610fb0b712bcdd8fc8771d);
+            
+    
+            var poly_line_3454c15c2647f8b0488382cc8e60054e = L.polyline(
+                [[28.563197, -80.57682], [28.56324, -80.57076]],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "green", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_0fd1d3430fb1a2e2706286eae75a348d);
+        
+    
+            poly_line_3454c15c2647f8b0488382cc8e60054e.bindTooltip(
+                `<div>
+                     Highway: 0.59 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4cba6d7f7c092a610ebad5e578dc8cd6 = L.marker(
+                [28.56324, -80.57076],
+                {
+}
+            ).addTo(map_0fd1d3430fb1a2e2706286eae75a348d);
+        
+    
+            var div_icon_52c5cf487ebc63d577e1da2a33206323 = L.divIcon({
+  "html": "\u003cdiv style=\"font:bold 12px system-ui,sans-serif;color:green;white-space:nowrap;text-shadow:0 0 3px white,0 0 3px white\"\u003eHighway: 0.59 km\u003c/div\u003e",
+  "iconSize": [160, 20],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                marker_4cba6d7f7c092a610ebad5e578dc8cd6.setIcon(div_icon_52c5cf487ebc63d577e1da2a33206323);
+            
+    
+            var poly_line_53fa89bc8a2cc15834f57194834d93d5 = L.polyline(
+                [[28.563197, -80.57682], [28.57114, -80.58528]],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "purple", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_0fd1d3430fb1a2e2706286eae75a348d);
+        
+    
+            poly_line_53fa89bc8a2cc15834f57194834d93d5.bindTooltip(
+                `<div>
+                     Railway: 1.21 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_9614472414f57f38fe9740923d22f925 = L.marker(
+                [28.57114, -80.58528],
+                {
+}
+            ).addTo(map_0fd1d3430fb1a2e2706286eae75a348d);
+        
+    
+            var div_icon_23614eb2e729d2b7f78c494631d1bd05 = L.divIcon({
+  "html": "\u003cdiv style=\"font:bold 12px system-ui,sans-serif;color:purple;white-space:nowrap;text-shadow:0 0 3px white,0 0 3px white\"\u003eRailway: 1.21 km\u003c/div\u003e",
+  "iconSize": [160, 20],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                marker_9614472414f57f38fe9740923d22f925.setIcon(div_icon_23614eb2e729d2b7f78c494631d1bd05);
+            
+    
+            var poly_line_29b8da2d00b3e2d6fd1d48421fb01721 = L.polyline(
+                [[28.563197, -80.57682], [28.10469, -80.64784]],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_0fd1d3430fb1a2e2706286eae75a348d);
+        
+    
+            poly_line_29b8da2d00b3e2d6fd1d48421fb01721.bindTooltip(
+                `<div>
+                     City (Melbourne, FL): 51.47 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b0e1b88ecc147fb7130d696c14b350d4 = L.marker(
+                [28.10469, -80.64784],
+                {
+}
+            ).addTo(map_0fd1d3430fb1a2e2706286eae75a348d);
+        
+    
+            var div_icon_30ea3e6cd752ae9aac44a58ca5b9b244 = L.divIcon({
+  "html": "\u003cdiv style=\"font:bold 12px system-ui,sans-serif;color:red;white-space:nowrap;text-shadow:0 0 3px white,0 0 3px white\"\u003eCity (Melbourne, FL): 51.47 km\u003c/div\u003e",
+  "iconSize": [160, 20],
+  "iconAnchor": [0, 0],
+  "className": "empty",
+});
+        
+    
+                marker_b0e1b88ecc147fb7130d696c14b350d4.setIcon(div_icon_30ea3e6cd752ae9aac44a58ca5b9b244);
+            
+</script>
+</html>
